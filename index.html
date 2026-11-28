@@ -7,7 +7,7 @@
     <head>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-       <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta charset="utf-8"/>
 
@@ -39,7 +39,7 @@
         justify-content: center;
     }
 
-	   canvas {
+	canvas {
 		display: block;
 		width: min(100vw, calc(100vh * 1366 / 768));
 		height: auto;
@@ -50,16 +50,32 @@
 		touch-action: none;
 	}
 
+	@supports (height: 100dvh) {
+		canvas {
+			width: min(100dvw, calc(100dvh * 1366 / 768));
+			max-width: 100dvw;
+			max-height: 100dvh;
+		}
+	}
+
     div.gm4html5_div_class {
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0;
-        padding: 0;
-        border: 0;
-    }
+		position: fixed;
+		inset: 0;
+		width: 100vw;
+		height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	@supports (height: 100dvh) {
+		div.gm4html5_div_class {
+			height: 100dvh;
+		}
+	}
 
     div.gm4html5_login {
         padding: 20px;
@@ -110,7 +126,7 @@
             
 
             <!-- Create the canvas element the game draws to -->
-            <canvas id="canvas" width="1366" height="768" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+            <canvas id="canvas" width="1366" height="768" style="position: relative;">
                 
                 <p>Your browser doesn't support HTML5 canvas.</p>
             </canvas>
