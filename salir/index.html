@@ -35,28 +35,52 @@
         }
 
         .fondo {
-            position: fixed;
+			position: fixed;
 
-            top: -5%;
-            left: -5%;
+			top: -20%;
+			left: -20%;
 
-            width: 110%;
-            height: 110%;
+			width: 140%;
+			height: 140%;
 
-            background-image: url('FONDO1.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+			background-image: url('FONDO1.jpg');
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
 
-            z-index: 0;
-            will-change: transform;
-        }
+			z-index: 0;
+			will-change: transform;
+		}
+
+		/* BORDES NEGROS LATERALES */
+
+		.borde-lateral {
+			position: fixed;
+			top: 0;
+			bottom: 0;
+
+			width: 8vw;
+			max-width: 120px;
+
+			background: black;
+			z-index: 1;
+			pointer-events: none;
+		}
+
+		.borde-izquierdo {
+			left: 0;
+		}
+
+		.borde-derecho {
+			right: 0;
+		}
+
 
         /* RECUADRO CENTRAL */
 
         .contenedor {
             position: relative;
-            z-index: 1;
+            z-index: 2;
 
             width: min(90%, 650px);
 
@@ -155,6 +179,8 @@
     <!-- FONDO -->
 
     <div class="fondo" id="fondo"></div>
+	<div class="borde-lateral borde-izquierdo"></div>
+	<div class="borde-lateral borde-derecho"></div>
 
 
     <!-- CONTENIDO CENTRAL -->
