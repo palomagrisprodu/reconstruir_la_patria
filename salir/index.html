@@ -37,15 +37,15 @@
         .fondo {
 			position: fixed;
 
-			top: -20%;
-			left: -20%;
+			top: -10%;
+			left: -10%;
 
-			width: 140%;
-			height: 140%;
+			width: 120%;
+			height: 120%;
 
 			background-image: url('FONDO1.jpg');
 			background-size: cover;
-			background-position: center;
+			background-position: center top;
 			background-repeat: no-repeat;
 
 			z-index: 0;
@@ -82,7 +82,7 @@
             position: relative;
             z-index: 2;
 
-            width: min(90%, 650px);
+            width: min(95%, 850px);
 
             display: flex;
             flex-direction: column;
@@ -261,10 +261,10 @@
         function moverFondo(x, y) {
 
             const movimientoX =
-                (x / window.innerWidth - 0.5) * 25;
+				(x / window.innerWidth - 0.5) * 100;
 
-            const movimientoY =
-                (y / window.innerHeight - 0.5) * 25;
+			const movimientoY =
+				(y / window.innerHeight - 0.5) * 100;
 
             fondo.style.transform =
                 `translate(${-movimientoX}px, ${-movimientoY}px)`;
