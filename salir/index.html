@@ -31,77 +31,77 @@
         }
 
         .contenedor {
-            width: min(90%, 650px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-        }
+			width: min(90%, 650px);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0;
 
-        .leyenda {
-            width: 100%;
-            padding: 35px 25px;
+			background: rgba(0, 0, 0, 0.92);
+			border: 4px solid black;
+			padding: 25px;
+		}
 
-            background: rgba(0, 0, 0, 0.88);
-            color: white;
+	.leyenda {
+		width: 100%;
+		padding: 25px 15px;
 
-            font-family: 'Jersey', sans-serif;
-            font-size: clamp(28px, 6vw, 48px);
-            text-align: center;
-            line-height: 1.25;
-        }
+		color: white;
+		font-family: 'Jersey', sans-serif;
+		font-size: clamp(28px, 6vw, 48px);
+		text-align: center;
+		line-height: 1.25;
 
-        .redes {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 25px;
+		border-bottom: 3px solid black;
+	}
 
-            padding: 18px 30px;
-            background: rgba(0, 0, 0, 0.88);
-        }
+	.redes {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 18px;
 
-        .redes a {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+		padding: 25px;
+		width: 100%;
+	}
 
-            color: white;
-            transition: transform 0.2s, color 0.2s;
-        }
+	.redes a {
+		width: 55px;
+		height: 55px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 
-        .redes a:hover {
-            transform: scale(1.18);
-            color: #f5d65c;
-        }
+		color: rgb(251, 117, 139);
+		transition: transform 0.2s;
+		justify-self: center;
+	}
 
-        .redes svg {
-            width: 100%;
-            height: 100%;
-            fill: currentColor;
-        }
+	.redes a:hover {
+		transform: scale(1.2);
+	}
 
-        @media (max-width: 480px) {
-            .contenedor {
-                width: 92%;
-            }
+	.redes svg {
+		width: 100%;
+		height: 100%;
+		fill: currentColor;
+	}
 
-            .leyenda {
-                padding: 25px 15px;
-            }
+	@media (max-width: 480px) {
+		.contenedor {
+			width: 92%;
+			padding: 15px;
+		}
 
-            .redes {
-                gap: 18px;
-                padding: 15px 22px;
-            }
+		.redes {
+			gap: 15px;
+			padding: 20px;
+		}
 
-            .redes a {
-                width: 36px;
-                height: 36px;
-            }
-        }
+		.redes a {
+			width: 45px;
+			height: 45px;
+		}
+	}
     </style>
 </head>
 
