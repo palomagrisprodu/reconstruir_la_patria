@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reconstruir la Patria</title>
+
+    <style>
+        @font-face {
+            font-family: 'Jersey';
+            src: url('jersey.ttf') format('truetype');
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-image: url('FONDO1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .contenedor {
+            width: min(90%, 650px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .leyenda {
+            width: 100%;
+            padding: 35px 25px;
+
+            background: rgba(0, 0, 0, 0.88);
+            color: white;
+
+            font-family: 'Jersey', sans-serif;
+            font-size: clamp(28px, 6vw, 48px);
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+
+            padding: 18px 30px;
+            background: rgba(0, 0, 0, 0.88);
+        }
+
+        .redes a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .redes a:hover {
+            transform: scale(1.18);
+            color: #f5d65c;
+        }
+
+        .redes svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor {
+                width: 92%;
+            }
+
+            .leyenda {
+                padding: 25px 15px;
+            }
+
+            .redes {
+                gap: 18px;
+                padding: 15px 22px;
+            }
+
+            .redes a {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="leyenda">
+            GRACIAS POR PARTICIPAR
+        </div>
+
+        <div class="redes">
+
+            <!-- INSTAGRAM -->
+            <a href="https://www.instagram.com/TU_USUARIO/"
+               target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm5 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.5-3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+                </svg>
+            </a>
+
+            <!-- TIKTOK -->
+            <a href="https://www.tiktok.com/@TU_USUARIO"
+               target="_blank" aria-label="TikTok">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19.6 7.1c-1.8-.1-3.3-1.3-3.8-3V3h-3.5v12.8a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .9.1V9.7a6.5 6.5 0 1 0 5.3 6.4V9.5a8 8 0 0 0 3.8 1V7.1z"/>
+                </svg>
+            </a>
+
+            <!-- TWITTER / X -->
+            <a href="https://x.com/TU_USUARIO"
+               target="_blank" aria-label="X">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.1L5.7 22H2.5l7.3-8.4L1.5 2h6.5l4.5 6.6L18.9 2zm-1.1 18h1.7L7 3.9H5.2L17.8 20z"/>
+                </svg>
+            </a>
+
+            <!-- CORREO -->
+            <a href="mailto:TU_CORREO@ejemplo.com"
+               aria-label="Correo electrónico">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 5h20v14H2V5zm10 8L4 7v10h16V7l-8 6zm0-2 7-4H5l7 4z"/>
+                </svg>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
