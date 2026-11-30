@@ -35,12 +35,10 @@
 			overscroll-behavior: none;
         }
 
-        .fondo {
+       .fondo {
 			position: fixed;
-
 			top: -12%;
 			left: -10%;
-
 			width: 120%;
 			height: 124%;
 
@@ -96,7 +94,7 @@
 
         .leyenda {
             width: 100%;
-			margin-top: -25px;
+			margin-top: -125px;
 
             padding: 25px 15px;
 
@@ -320,47 +318,80 @@
 
     <script>
 
-				const fondo = document.getElementById("fondo");
+		const fondo = document.getElementById("fondo");
 
-			   function moverFondo(x, y) {
+		let desplazamientoX = 0;
+		let desplazamientoY = 0;
 
-			// Limitar las coordenadas a los bordes de la pantalla
-			const px = Math.max(0, Math.min(x, window.innerWidth));
-			const py = Math.max(0, Math.min(y, window.innerHeight));
+		let inicioX = 0;
+		let inicioY = 0;
+		let inicioDesplazamientoX = 0;
+		let inicioDesplazamientoY = 0;
 
-			// Distancia máxima de desplazamiento
-			const maxX = window.innerWidth * 0.14;
-			const maxY = window.innerHeight * 0.16;
+		function limitar(valor, minimo, maximo) {
+			return Math.max(minimo, Math.min(valor, maximo));
+		}
 
-			const movimientoX =
-				(px / window.innerWidth - 0.5) * 2 * maxX;
+		function aplicarMovimiento() {
 
-			const movimientoY =
-				(py / window.innerHeight - 0.5) * 2 * maxY;
+			// Límites reales según el margen del fondo
+			const maxX = window.innerWidth * 0.10;
+			const maxY = window.innerHeight * 0.12;
+
+			desplazamientoX = limitar(desplazamientoX, -maxX, maxX);
+			desplazamientoY = limitar(desplazamientoY, -maxY, maxY);
 
 			fondo.style.transform =
-				`translate(${-movimientoX}px, ${-movimientoY}px)`;
+				`translate(${desplazamientoX}px, ${desplazamientoY}px)`;
 		}
 
 
 		// MOVIMIENTO CON MOUSE
 		document.addEventListener("mousemove", function(e) {
-			moverFondo(e.clientX, e.clientY);
+
+			const maxX = window.innerWidth * 0.10;
+			const maxY = window.innerHeight * 0.12;
+
+			desplazamientoX =
+				-(e.clientX / window.innerWidth - 0.5) * 2 * maxX;
+
+			desplazamientoY =
+				-(e.clientY / window.innerHeight - 0.5) * 2 * maxY;
+
+			aplicarMovimiento();
 		});
 
 
-		// MOVIMIENTO CON DEDO
-		document.addEventListener("touchmove", function(e) {
+		// AL APOYAR EL DEDO: guardar la posición inicial
+		document.addEventListener("touchstart", function(e) {
 
 			if (e.touches.length > 0) {
-				moverFondo(
-					e.touches[0].clientX,
-					e.touches[0].clientY
-				);
+
+				inicioX = e.touches[0].clientX;
+				inicioY = e.touches[0].clientY;
+
+				inicioDesplazamientoX = desplazamientoX;
+				inicioDesplazamientoY = desplazamientoY;
 			}
 
 		}, { passive: true });
 
+
+		// AL ARRASTRAR: mover desde la posición inicial
+		document.addEventListener("touchmove", function(e) {
+
+			if (e.touches.length > 0) {
+
+				const deltaX = e.touches[0].clientX - inicioX;
+				const deltaY = e.touches[0].clientY - inicioY;
+
+				desplazamientoX = inicioDesplazamientoX - deltaX;
+				desplazamientoY = inicioDesplazamientoY - deltaY;
+
+				aplicarMovimiento();
+			}
+
+		}, { passive: true });
     </script>
 
 </body>
