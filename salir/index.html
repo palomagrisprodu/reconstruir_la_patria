@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
-    <title>Reconstruir la Patria</title>
+    <title>RECONSTRIUR LA PATRIA</title>
 
     <style>
 
@@ -32,16 +32,17 @@
 
             overflow: hidden;
             background: black;
+			overscroll-behavior: none;
         }
 
         .fondo {
 			position: fixed;
 
-			top: -20%;
-			left: -15%;
+			top: -12%;
+			left: -10%;
 
 			width: 120%;
-			height: 140%;
+			height: 124%;
 
 			background-image: url('FONDO1.jpg');
 			background-size: cover;
@@ -251,7 +252,7 @@
     <div class="contenedor">
 
         <div class="leyenda">
-            GRACIAS POR JUGAR
+            GRACIAS POR JUGAR...
         </div>
 
 
@@ -319,44 +320,46 @@
 
     <script>
 
-        const fondo = document.getElementById("fondo");
+				const fondo = document.getElementById("fondo");
 
-        function moverFondo(x, y) {
+			   function moverFondo(x, y) {
 
-            const movimientoX =
-				(x / window.innerWidth - 0.5) * 300;
+			// Limitar las coordenadas a los bordes de la pantalla
+			const px = Math.max(0, Math.min(x, window.innerWidth));
+			const py = Math.max(0, Math.min(y, window.innerHeight));
+
+			// Distancia máxima de desplazamiento
+			const maxX = window.innerWidth * 0.14;
+			const maxY = window.innerHeight * 0.16;
+
+			const movimientoX =
+				(px / window.innerWidth - 0.5) * 2 * maxX;
 
 			const movimientoY =
-				(y / window.innerHeight - 0.5) * 300;
+				(py / window.innerHeight - 0.5) * 2 * maxY;
 
-            fondo.style.transform =
-                `translate(${-movimientoX}px, ${-movimientoY}px)`;
-        }
-
-
-        // MOVIMIENTO CON MOUSE
-
-        document.addEventListener("mousemove", function(e) {
-
-            moverFondo(e.clientX, e.clientY);
-
-        });
+			fondo.style.transform =
+				`translate(${-movimientoX}px, ${-movimientoY}px)`;
+		}
 
 
-        // MOVIMIENTO CON DEDO
+		// MOVIMIENTO CON MOUSE
+		document.addEventListener("mousemove", function(e) {
+			moverFondo(e.clientX, e.clientY);
+		});
 
-        document.addEventListener("touchmove", function(e) {
 
-            if (e.touches.length > 0) {
+		// MOVIMIENTO CON DEDO
+		document.addEventListener("touchmove", function(e) {
 
-                moverFondo(
-                    e.touches[0].clientX,
-                    e.touches[0].clientY
-                );
+			if (e.touches.length > 0) {
+				moverFondo(
+					e.touches[0].clientX,
+					e.touches[0].clientY
+				);
+			}
 
-            }
-
-        }, { passive: true });
+		}, { passive: true });
 
     </script>
 
