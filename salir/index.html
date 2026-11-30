@@ -94,6 +94,7 @@
 
         .leyenda {
             width: 100%;
+			margin-top: -8px;
 
             padding: 25px 15px;
 
@@ -111,15 +112,14 @@
         /* REDES SOCIALES */
 
         .redes {
-            display: grid;
-
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 18px;
-
-            padding: 25px;
-            width: 100%;
-        }
+			display: grid;
+			grid-template-columns: repeat(2, 75px);
+			grid-template-rows: repeat(2, 75px);
+			gap: 24px;
+			justify-content: center;
+			padding: 25px;
+			width: 100%;
+		}
 
         .redes a {
             width: 75px;
@@ -323,10 +323,10 @@
         function moverFondo(x, y) {
 
             const movimientoX =
-				(x / window.innerWidth - 0.5) * 100;
+				(x / window.innerWidth - 0.5) * 200;
 
 			const movimientoY =
-				(y / window.innerHeight - 0.5) * 100;
+				(y / window.innerHeight - 0.5) * 200;
 
             fondo.style.transform =
                 `translate(${-movimientoX}px, ${-movimientoY}px)`;
