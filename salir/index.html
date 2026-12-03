@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
-    <title>RECONSTRIUR LA PATRIA</title>
+    <title>RECONSTRUIR LA PATRIA</title>
 
     <style>
 
@@ -25,6 +25,7 @@
         body {
             margin: 0;
             min-height: 100vh;
+            min-height: 100svh;
 
             display: flex;
             justify-content: center;
@@ -32,76 +33,93 @@
 
             overflow: hidden;
             background: black;
-			overscroll-behavior: none;
+            overscroll-behavior: none;
+            touch-action: none;
         }
 
-       .fondo {
-			position: fixed;
-			top: -12%;
-			left: -10%;
-			width: 120%;
-			height: 124%;
+        .fondo {
+            position: fixed;
 
-			background-image: url('FONDO1.jpg');
-			background-size: cover;
-			background-position: center top;
-			background-repeat: no-repeat;
+            top: -12%;
+            left: -10%;
 
-			z-index: 0;
-			touch-action: none;
-			will-change: transform;
-		}
+            width: 120%;
+            height: 124%;
 
-		/* BORDES NEGROS LATERALES */
+            /* Tres capas: primer plano, nubes y cielo */
+            background-image:
+                url('primer_plano.png'),
+                url('nubes.png'),
+                url('cielo.jpg');
 
-		.borde-lateral {
-			position: fixed;
-			top: 0;
-			bottom: 0;
-			width: 12vw;
-			max-width: 180px;
-			background: black;
-			z-index: 1;
-			pointer-events: none;
-		}
+            background-size: cover, cover, cover;
+            background-position: center top, 0px top, center top;
+            background-repeat: no-repeat, repeat-x, no-repeat;
 
-		.borde-izquierdo {
-			left: 0;
-		}
+            image-rendering: pixelated;
 
-		.borde-derecho {
-			right: 0;
-		}
+            z-index: 0;
+            touch-action: none;
+            will-change: transform;
+            transition: none;
+        }
+
+        /* BORDES NEGROS LATERALES */
+
+        .borde-lateral {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+
+            width: 12vw;
+            max-width: 180px;
+
+            background: black;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .borde-izquierdo {
+            left: 0;
+        }
+
+        .borde-derecho {
+            right: 0;
+        }
 
 
         /* RECUADRO CENTRAL */
 
         .contenedor {
-			position: relative;
-			z-index: 2;
-			width: min(90vw, 750px);
-			aspect-ratio: 1 / 1;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			background: rgba(0,0,0,0.92);
-			border: 4px solid black;
-			padding: 40px;
-		}
+            position: relative;
+            z-index: 2;
+
+            width: min(80vw, 440px);
+            aspect-ratio: 1 / 1;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background: rgba(255,255,255,0.75);
+            border: 4px solid black;
+            padding: 28px;
+        }
+
 
         /* LEYENDA */
 
         .leyenda {
             width: 100%;
-			margin-top: -50px;
 
-            padding: 25px 15px;
+            margin-top: -20px;
+            padding: 10px 10px 20px;
 
-            color: rgb(251, 117, 139);
+            color: #08425A;
 
             font-family: 'Jersey', sans-serif;
-            font-size: clamp(32px, 7vw, 55px);
+            font-size: clamp(28px, 6vw, 42px);
 
             text-align: center;
             line-height: 1.25;
@@ -109,30 +127,37 @@
             border-bottom: 3px solid black;
         }
 
+
         /* REDES SOCIALES */
 
         .redes {
-			display: grid;
-			grid-template-columns: repeat(2, 75px);
-			grid-template-rows: repeat(2, 75px);
-			gap: 60px;
-			justify-content: center;
-			padding: 25px;
-			width: 100%;
-		}
+            display: grid;
+
+            grid-template-columns: repeat(2, 56px);
+            grid-template-rows: repeat(2, 56px);
+
+            /* Misma separación horizontal y vertical */
+            gap: 42px;
+
+            justify-content: center;
+
+            padding: 20px;
+            margin-top: 22px;
+
+            width: 100%;
+        }
 
         .redes a {
-            width: 75px;
-            height: 75px;
+            width: 56px;
+            height: 56px;
 
             display: flex;
             justify-content: center;
             align-items: center;
 
-            color: white;
+            color: black;
 
             transition: transform 0.2s;
-
             justify-self: center;
         }
 
@@ -143,13 +168,13 @@
         .redes svg {
             width: 100%;
             height: 100%;
-
             fill: currentColor;
         }
 
-        /* CELULARES */
 
-        @media (max-width: 480px) {
+        /* CELULARES PEQUEÑOS */
+
+        @media screen and (max-width: 480px) {
 
             .contenedor {
                 width: 92%;
@@ -157,92 +182,118 @@
             }
 
             .redes {
-                gap: 15px;
-                padding: 20px;
+                grid-template-columns: repeat(2, 48px);
+                grid-template-rows: repeat(2, 48px);
             }
 
             .redes a {
-                width: 60px;
-                height: 60px;
+                width: 48px;
+                height: 48px;
             }
         }
-			/* CELULAR VERTICAL */
-		@media screen and (max-width: 600px) and (orientation: portrait) {
-
-			body {
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				min-height: 100svh;
-				padding: 15px 0;
-				overflow-y: auto;
-			}
-
-			.contenedor {
-				width: 88%;
-				max-width: 480px;
-				aspect-ratio: auto;
-				margin: auto;
-			}
-
-			.borde-lateral {
-				width: 5vw;
-				max-width: 38px;
-			}
-		}
 
 
-		/* CELULAR HORIZONTAL */
-		@media screen and (max-width: 900px) and (orientation: landscape) {
+        /* CELULAR VERTICAL */
 
-			body {
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				min-height: 100svh;
-				padding: 8px 0;
-				overflow-y: auto;
-			}
+        @media screen and (max-width: 600px) and (orientation: portrait) {
 
-			.contenedor {
-				width: 70vw;
-				max-width: 460px;
-				aspect-ratio: auto;
-				padding: 12px 18px;
-				margin: auto;
-			}
+            body {
+                min-height: 100svh;
 
-			.leyenda {
-				font-size: clamp(18px, 3.5vw, 28px);
-				padding: 8px;
-				line-height: 1.1;
-			}
+                display: flex;
+                justify-content: center;
+                align-items: center;
 
-			.redes {
-				gap: 8px;
-				padding: 10px;
-			}
+                padding: 15px 0;
+                overflow-y: auto;
+            }
 
-			.redes a {
-				width: 38px;
-				height: 38px;
-			}
+            .contenedor {
+                width: 80%;
+                max-width: 340px;
 
-			.borde-lateral {
-				width: 5vw;
-				max-width: 38px;
-			}
-		}
+                aspect-ratio: auto;
+                margin: auto;
+            }
+
+            /* En celular la leyenda no queda tan arriba */
+            .leyenda {
+                margin-top: 0;
+            }
+
+            .redes {
+                margin-top: 18px;
+            }
+
+            .borde-lateral {
+                width: 5vw;
+                max-width: 38px;
+            }
+        }
+
+
+        /* CELULAR HORIZONTAL */
+
+        @media screen and (max-width: 900px) and (orientation: landscape) {
+
+            body {
+                min-height: 100svh;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                padding: 8px 0;
+                overflow-y: auto;
+            }
+
+            .contenedor {
+                width: 50vw;
+                max-width: 320px;
+
+                aspect-ratio: auto;
+                padding: 12px 18px;
+                margin: auto;
+            }
+
+            .leyenda {
+                font-size: clamp(18px, 3.5vw, 28px);
+                padding: 8px;
+                line-height: 1.1;
+
+                margin-top: 0;
+            }
+
+            .redes {
+                grid-template-columns: repeat(2, 38px);
+                grid-template-rows: repeat(2, 38px);
+
+                margin-top: 18px;
+            }
+
+            .redes a {
+                width: 38px;
+                height: 38px;
+            }
+
+            .borde-lateral {
+                width: 5vw;
+                max-width: 38px;
+            }
+        }
+
     </style>
 </head>
+
 
 <body>
 
     <!-- FONDO -->
 
     <div class="fondo" id="fondo"></div>
-	<div class="borde-lateral borde-izquierdo"></div>
-	<div class="borde-lateral borde-derecho"></div>
+
+    <div class="borde-lateral borde-izquierdo"></div>
+    <div class="borde-lateral borde-derecho"></div>
 
 
     <!-- CONTENIDO CENTRAL -->
@@ -314,84 +365,148 @@
     </div>
 
 
-    <!-- MOVIMIENTO DEL FONDO -->
+    <!-- MOVIMIENTO DEL FONDO Y LAS NUBES -->
 
     <script>
 
-		const fondo = document.getElementById("fondo");
+        const fondo = document.getElementById("fondo");
 
-		let desplazamientoX = 0;
-		let desplazamientoY = 0;
+        let desplazamientoX = 0;
+        let desplazamientoY = 0;
 
-		let inicioX = 0;
-		let inicioY = 0;
-		let inicioDesplazamientoX = 0;
-		let inicioDesplazamientoY = 0;
+        let inicioX = 0;
+        let inicioY = 0;
 
-		function limitar(valor, minimo, maximo) {
-			return Math.max(minimo, Math.min(valor, maximo));
-		}
-
-		function aplicarMovimiento() {
-
-			// Límites reales según el margen del fondo
-			const maxX = window.innerWidth * 0.10;
-			const maxY = window.innerHeight * 0.12;
-
-			desplazamientoX = limitar(desplazamientoX, -maxX, maxX);
-			desplazamientoY = limitar(desplazamientoY, -maxY, maxY);
-
-			fondo.style.transform =
-				`translate(${desplazamientoX}px, ${desplazamientoY}px)`;
-		}
+        let inicioDesplazamientoX = 0;
+        let inicioDesplazamientoY = 0;
 
 
-		// MOVIMIENTO CON MOUSE
-		document.addEventListener("mousemove", function(e) {
-
-			const maxX = window.innerWidth * 0.10;
-			const maxY = window.innerHeight * 0.12;
-
-			desplazamientoX =
-				-(e.clientX / window.innerWidth - 0.5) * 2 * maxX;
-
-			desplazamientoY =
-				-(e.clientY / window.innerHeight - 0.5) * 2 * maxY;
-
-			aplicarMovimiento();
-		});
+        function limitar(valor, minimo, maximo) {
+            return Math.max(minimo, Math.min(valor, maximo));
+        }
 
 
-		// AL APOYAR EL DEDO: guardar la posición inicial
-		document.addEventListener("touchstart", function(e) {
+        function aplicarMovimiento() {
 
-			if (e.touches.length > 0) {
+            /* Límites del desplazamiento */
 
-				inicioX = e.touches[0].clientX;
-				inicioY = e.touches[0].clientY;
+            const maxX = window.innerWidth * 0.10;
+            const maxY = window.innerHeight * 0.14;
 
-				inicioDesplazamientoX = desplazamientoX;
-				inicioDesplazamientoY = desplazamientoY;
-			}
+            desplazamientoX = limitar(
+                desplazamientoX,
+                -maxX,
+                maxX
+            );
 
-		}, { passive: true });
+            desplazamientoY = limitar(
+                desplazamientoY,
+                -maxY,
+                maxY
+            );
+
+            fondo.style.transform =
+                `translate3d(${desplazamientoX}px, ${desplazamientoY}px, 0)`;
+        }
 
 
-		// AL ARRASTRAR: mover desde la posición inicial
-		document.addEventListener("touchmove", function(e) {
+        /* MOVIMIENTO CON MOUSE */
 
-			if (e.touches.length > 0) {
+        document.addEventListener("mousemove", function(e) {
 
-				const deltaX = e.touches[0].clientX - inicioX;
-				const deltaY = e.touches[0].clientY - inicioY;
+            const maxX = window.innerWidth * 0.10;
+            const maxY = window.innerHeight * 0.14;
 
-				desplazamientoX = inicioDesplazamientoX - deltaX;
-				desplazamientoY = inicioDesplazamientoY - deltaY;
+            desplazamientoX =
+                -(e.clientX / window.innerWidth - 0.5) * 2 * maxX;
 
-				aplicarMovimiento();
-			}
+            desplazamientoY =
+                -(e.clientY / window.innerHeight - 0.5) * 2 * maxY;
 
-		}, { passive: true });
+            aplicarMovimiento();
+
+        });
+
+
+        /* AL APOYAR EL DEDO */
+
+        document.addEventListener("touchstart", function(e) {
+
+            if (e.touches.length > 0) {
+
+                inicioX = e.touches[0].clientX;
+                inicioY = e.touches[0].clientY;
+
+                inicioDesplazamientoX = desplazamientoX;
+                inicioDesplazamientoY = desplazamientoY;
+
+            }
+
+        }, { passive: true });
+
+
+        /* AL ARRASTRAR EL DEDO */
+
+        document.addEventListener("touchmove", function(e) {
+
+            if (e.touches.length > 0) {
+
+                const deltaX = e.touches[0].clientX - inicioX;
+                const deltaY = e.touches[0].clientY - inicioY;
+
+                desplazamientoX = inicioDesplazamientoX - deltaX;
+                desplazamientoY = inicioDesplazamientoY - deltaY;
+
+                aplicarMovimiento();
+
+            }
+
+        }, { passive: true });
+
+
+        /* NUBES QUE SE MUEVEN */
+
+        const VELOCIDAD_NUBES = 12;
+
+        const ANCHO_IMG = 1366;
+        const ALTO_IMG = 768;
+
+        let nubesX = 0;
+        let ultimoTiempo = null;
+
+
+        function moverNubes(t) {
+
+            if (ultimoTiempo !== null) {
+
+                const ancho = fondo.clientWidth;
+                const alto = fondo.clientHeight;
+
+                const escala = Math.max(
+                    ancho / ANCHO_IMG,
+                    alto / ALTO_IMG
+                );
+
+                const anchoTile = ANCHO_IMG * escala;
+
+                nubesX = (
+                    nubesX +
+                    VELOCIDAD_NUBES * (t - ultimoTiempo) / 1000
+                ) % anchoTile;
+
+                fondo.style.backgroundPosition =
+                    `center top, ${nubesX}px top, center top`;
+
+            }
+
+            ultimoTiempo = t;
+
+            requestAnimationFrame(moverNubes);
+
+        }
+
+        requestAnimationFrame(moverNubes);
+
     </script>
 
 </body>
