@@ -111,21 +111,26 @@
         /* LEYENDA */
 
         .leyenda {
-            width: 100%;
+			width: 100%;
+			margin-top: -20px;
+			padding: 10px 10px 20px;
+			color: #08425A;
+			font-family: 'Jersey', sans-serif;
+			font-size: clamp(28px, 6vw, 42px);
+			text-align: center;
+			line-height: 1.25;
+			border-bottom: 3px solid black;
+		}
 
-            margin-top: -20px;
-            padding: 10px 10px 20px;
-
-            color: #08425A;
-
-            font-family: 'Jersey', sans-serif;
-            font-size: clamp(28px, 6vw, 42px);
-
-            text-align: center;
-            line-height: 1.25;
-
-            border-bottom: 3px solid black;
-        }
+		.leyenda-superior {
+			display: block;
+			width: 100%;
+			font-size: clamp(16px, 3.5vw, 24px);
+			line-height: 1.2;
+			padding-bottom: 10px;
+			margin-bottom: 10px;
+			border-bottom: 3px solid black;
+		}
 
 
         /* REDES SOCIALES */
@@ -300,16 +305,22 @@
 
     <div class="contenedor">
 
-        <div class="leyenda">
-            GRACIAS POR JUGAR
-        </div>
+			<div class="leyenda">
+
+		<span class="leyenda-superior">
+			LA PATRIA SE SIGUE JUGANDO
+		</span>
+
+		GRACIAS POR JUGAR
+
+	</div>
 
 
         <div class="redes">
 
             <!-- INSTAGRAM -->
 
-            <a href="https://www.instagram.com/TU_USUARIO/"
+            <a href="https://www.instagram.com/palomagrisprodu/"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Instagram">
@@ -323,7 +334,7 @@
 
             <!-- TIKTOK -->
 
-            <a href="https://www.tiktok.com/@TU_USUARIO"
+            <a href="https://www.tiktok.com/@palomagrisprodu"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="TikTok">
@@ -337,7 +348,7 @@
 
             <!-- TWITTER / X -->
 
-            <a href="https://x.com/TU_USUARIO"
+            <a href="https://x.com/palomagrisprodu"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="X">
@@ -351,7 +362,7 @@
 
             <!-- CORREO -->
 
-            <a href="mailto:TU_CORREO@ejemplo.com"
+            <a href="mailto:palomagrisprodu@gmail.com"
                aria-label="Correo electrónico">
 
                 <svg viewBox="0 0 24 24">
