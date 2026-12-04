@@ -514,7 +514,7 @@
 				const deltaY = e.touches[0].clientY - inicioY;
 
 				if (window.matchMedia("(max-width: 900px) and (orientation: landscape)").matches) {
-					desplazamientoX = 0;
+					desplazamientoX = inicioDesplazamientoX;
 					desplazamientoY = inicioDesplazamientoY - deltaY;
 				} else {
 					desplazamientoX = inicioDesplazamientoX - deltaX;
@@ -522,7 +522,6 @@
 				}
 
 				aplicarMovimiento();
-
 			}
 
 		}, { passive: true });
