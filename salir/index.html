@@ -36,7 +36,27 @@
             overscroll-behavior: none;
             touch-action: none;
         }
+		
+		.boton-volver {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: min(80vw, 440px);
+			min-height: 65px;
+			box-sizing: border-box;
+			margin: 18px auto 0;
+			padding: 12px 20px;
 
+			background: rgba(255, 255, 255, 0.75);
+			border: 4px solid white;
+
+			font-family: 'Jersey';
+			font-size: clamp(20px, 4vw, 30px);
+			color: #FFD800;
+			text-decoration: underline;
+			text-align: center;
+			cursor: pointer;
+		}
         .fondo {
             position: fixed;
 
@@ -119,7 +139,7 @@
             color: #08425A;
 
             font-family: 'Jersey', sans-serif;
-            font-size: clamp(28px, 6vw, 42px);
+            font-size: clamp(20px, 4vw, 30px);
 
             text-align: center;
             line-height: 1.25;
@@ -207,7 +227,13 @@
                 padding: 15px 0;
                 overflow-y: auto;
             }
-
+			.boton-volver {
+				width: 80%;
+				max-width: 340px;
+				min-height: 55px;
+				margin-top: 15px;
+				font-size: clamp(18px, 5vw, 26px);
+			}
             .contenedor {
                 width: 80%;
                 max-width: 340px;
@@ -270,7 +296,13 @@
 
                 margin-top: 18px;
             }
-
+			 .boton-volver {
+				width: 50vw;
+				max-width: 320px;
+				min-height: 45px;
+				margin-top: 10px;
+				font-size: clamp(18px, 3vw, 24px);
+			}
             .redes a {
                 width: 38px;
                 height: 38px;
@@ -301,7 +333,7 @@
     <div class="contenedor">
 
         <div class="leyenda">
-            GRACIAS POR JUGAR
+            LA PATRIA se sigue jugando<br>sumate a PALOMA GRIS
         </div>
 
 
@@ -363,7 +395,9 @@
         </div>
 
     </div>
-
+	<a class="boton-volver" href="https://palomagrisprodu.github.io/reconstruir_la_patria/">
+        VOLVER AL JUEGO
+    </a>
 
     <!-- MOVIMIENTO DEL FONDO Y LAS NUBES -->
 
