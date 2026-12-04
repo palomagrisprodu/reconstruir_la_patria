@@ -28,12 +28,10 @@
             min-height: 100svh;
 
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
 
-            overflow-x: hidden;
-            overflow-y: hidden;
+            overflow: hidden;
             background: black;
             overscroll-behavior: none;
             touch-action: none;
@@ -44,8 +42,11 @@
 			justify-content: center;
 			align-items: center;
 			width: min(80vw, 440px);
-			min-height: 65px;
-			box-sizing: border-box;
+            min-height: 65px;
+            flex-shrink: 0;
+            visibility: visible;
+            opacity: 1;
+            box-sizing: border-box;
 			margin: 18px auto 0;
 			padding: 12px 20px;
 
@@ -118,7 +119,6 @@
 
             width: min(80vw, 440px);
             aspect-ratio: 1 / 1;
-            flex-shrink: 0;
 
             display: flex;
             flex-direction: column;
@@ -135,20 +135,30 @@
 
         .leyenda {
             width: 100%;
-
             margin-top: -20px;
-            padding: 10px 10px 20px;
-
+            padding: 10px 10px 0;
             color: #08425A;
-
             font-family: 'Jersey', sans-serif;
             font-size: clamp(24px, 5vw, 34px);
-            text-transform: uppercase;
-
             text-align: center;
-            line-height: 1.25;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
 
+        .leyenda-principal {
+            display: block;
+            width: 100%;
+            white-space: nowrap;
+            font-size: clamp(17px, 3.8vw, 26px);
+            line-height: 1.2;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
             border-bottom: 3px solid black;
+        }
+
+        .leyenda-secundaria {
+            display: block;
+            text-transform: uppercase;
         }
 
 
@@ -225,16 +235,11 @@
                 min-height: 100svh;
 
                 display: flex;
-                flex-direction: column;
                 justify-content: center;
                 align-items: center;
 
-                min-height: 100svh;
-                height: auto;
                 padding: 15px 0;
-                overflow-x: hidden;
                 overflow-y: auto;
-                touch-action: pan-y;
             }
 			.boton-volver {
 				width: 80%;
@@ -248,12 +253,20 @@
                 max-width: 340px;
 
                 aspect-ratio: auto;
-                margin: 0 auto;
+                margin: auto;
             }
 
-            /* En celular la leyenda no queda tan arriba */
+            /* Ajustes de la leyenda en celular */
+
             .leyenda {
                 margin-top: 0;
+                font-size: clamp(22px, 5.5vw, 30px);
+            }
+
+            .leyenda-principal {
+                font-size: clamp(15px, 4.1vw, 22px);
+                padding-bottom: 8px;
+                margin-bottom: 8px;
             }
 
             .redes {
@@ -275,16 +288,11 @@
                 min-height: 100svh;
 
                 display: flex;
-                flex-direction: column;
                 justify-content: center;
                 align-items: center;
 
-                min-height: 100svh;
-                height: auto;
                 padding: 8px 0;
-                overflow-x: hidden;
                 overflow-y: auto;
-                touch-action: pan-y;
             }
 
             .contenedor {
@@ -293,12 +301,11 @@
 
                 aspect-ratio: auto;
                 padding: 12px 18px;
-                margin: 0 auto;
+                margin: auto;
             }
 
             .leyenda {
-                font-size: clamp(20px, 3.8vw, 29px);
-                text-transform: uppercase;
+                font-size: clamp(18px, 3.5vw, 28px);
                 padding: 8px;
                 line-height: 1.1;
 
@@ -348,7 +355,7 @@
     <div class="contenedor">
 
         <div class="leyenda">
-            LA PATRIA SE SIGUE JUGANDO<br>SUMATE A PALOMA GRIS
+            LA PATRIA se sigue jugando<br>sumate a PALOMA GRIS
         </div>
 
 
