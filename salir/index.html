@@ -36,30 +36,7 @@
             overscroll-behavior: none;
             touch-action: none;
         }
-		
-		.boton-volver {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			width: min(80vw, 440px);
-            min-height: 65px;
-            flex-shrink: 0;
-            visibility: visible;
-            opacity: 1;
-            box-sizing: border-box;
-			margin: 18px auto 0;
-			padding: 12px 20px;
 
-			background: rgba(255, 255, 255, 0.75);
-			border: 4px solid white;
-
-			font-family: 'Jersey';
-			font-size: clamp(20px, 4vw, 30px);
-			color: #FFD800;
-			text-decoration: underline;
-			text-align: center;
-			cursor: pointer;
-		}
         .fondo {
             position: fixed;
 
@@ -135,30 +112,19 @@
 
         .leyenda {
             width: 100%;
+
             margin-top: -20px;
-            padding: 10px 10px 0;
+            padding: 10px 10px 20px;
+
             color: #08425A;
+
             font-family: 'Jersey', sans-serif;
-            font-size: clamp(24px, 5vw, 34px);
+            font-size: clamp(28px, 6vw, 42px);
+
             text-align: center;
-            line-height: 1.2;
-            text-transform: uppercase;
-        }
+            line-height: 1.25;
 
-        .leyenda-principal {
-            display: block;
-            width: 100%;
-            white-space: nowrap;
-            font-size: clamp(17px, 3.8vw, 26px);
-            line-height: 1.2;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
             border-bottom: 3px solid black;
-        }
-
-        .leyenda-secundaria {
-            display: block;
-            text-transform: uppercase;
         }
 
 
@@ -241,13 +207,7 @@
                 padding: 15px 0;
                 overflow-y: auto;
             }
-			.boton-volver {
-				width: 80%;
-				max-width: 340px;
-				min-height: 55px;
-				margin-top: 15px;
-				font-size: clamp(18px, 5vw, 26px);
-			}
+
             .contenedor {
                 width: 80%;
                 max-width: 340px;
@@ -256,17 +216,9 @@
                 margin: auto;
             }
 
-            /* Ajustes de la leyenda en celular */
-
+            /* En celular la leyenda no queda tan arriba */
             .leyenda {
                 margin-top: 0;
-                font-size: clamp(22px, 5.5vw, 30px);
-            }
-
-            .leyenda-principal {
-                font-size: clamp(15px, 4.1vw, 22px);
-                padding-bottom: 8px;
-                margin-bottom: 8px;
             }
 
             .redes {
@@ -318,13 +270,7 @@
 
                 margin-top: 18px;
             }
-			 .boton-volver {
-				width: 50vw;
-				max-width: 320px;
-				min-height: 45px;
-				margin-top: 10px;
-				font-size: clamp(18px, 3vw, 24px);
-			}
+
             .redes a {
                 width: 38px;
                 height: 38px;
@@ -355,7 +301,7 @@
     <div class="contenedor">
 
         <div class="leyenda">
-            LA PATRIA se sigue jugando<br>sumate a PALOMA GRIS
+            GRACIAS POR JUGAR
         </div>
 
 
@@ -363,7 +309,7 @@
 
             <!-- INSTAGRAM -->
 
-            <a href="https://www.instagram.com/palomagrisprodu/"
+            <a href="https://www.instagram.com/TU_USUARIO/"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Instagram">
@@ -377,7 +323,7 @@
 
             <!-- TIKTOK -->
 
-            <a href="https://www.tiktok.com/@palomagrisprodu"
+            <a href="https://www.tiktok.com/@TU_USUARIO"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="TikTok">
@@ -391,7 +337,7 @@
 
             <!-- TWITTER / X -->
 
-            <a href="https://x.com/palomagrisprodu"
+            <a href="https://x.com/TU_USUARIO"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="X">
@@ -405,7 +351,7 @@
 
             <!-- CORREO -->
 
-            <a href="mailto:palomagrisprodu@gmail.com"
+            <a href="mailto:TU_CORREO@ejemplo.com"
                aria-label="Correo electrónico">
 
                 <svg viewBox="0 0 24 24">
@@ -417,9 +363,7 @@
         </div>
 
     </div>
-	<a class="boton-volver" href="https://palomagrisprodu.github.io/reconstruir_la_patria/">
-        VOLVER AL JUEGO
-    </a>
+
 
     <!-- MOVIMIENTO DEL FONDO Y LAS NUBES -->
 
