@@ -1,131 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <!-- Custom PreHead code is injected here -->
-    
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta charset="utf-8"/>
 
-    <head>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name ="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta charset="utf-8"/>
+    <meta http-equiv="pragma" content="no-cache"/>
 
-        <!-- Builtin injector for disabling cache -->
-        <meta http-equiv="pragma" content="no-cache"/>
+    <title>RECONSTRUIR LA PATRIA</title>
 
-        <!-- Set the title bar of the page -->
-        <title>kichiloff</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000000;
+        }
 
-        <!-- Custom PreStyle code is injected here -->
-        
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-        <!-- Set the background colour of the document -->
-        <style>
-            body {
-                background: #0;
-                color: #cccccc;
-                margin: 0px;
-                padding: 0px;
-                border: 0px;
+        div.gm4html5_div_class {
+            position: fixed;
+            left: var(--vv-left, 0px);
+            top: var(--vv-top, 0px);
+            width: var(--vv-width, 100vw);
+            height: var(--vv-height, 100vh);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            position: relative;
+            width: min(
+                var(--vv-width, 100vw),
+                calc(var(--vv-height, 100vh) * 1366 / 768)
+            );
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            image-rendering: pixelated;
+            -webkit-interpolation-mode: nearest-neighbor;
+            touch-action: none;
+        }
+
+        @supports (height: 100dvh) {
+            div.gm4html5_div_class {
+                width: var(--vv-width, 100dvw);
+                height: var(--vv-height, 100dvh);
             }
 
             canvas {
-                image-rendering: optimizeSpeed;
-                -webkit-interpolation-mode: nearest-neighbor;
-                -ms-touch-action: none;
-                touch-action: none;
-                margin: 0px;
-                padding: 0px;
-                border: 0px;
+                width: min(
+                    var(--vv-width, 100dvw),
+                    calc(var(--vv-height, 100dvh) * 1366 / 768)
+                );
+                max-width: 100%;
+                max-height: 100%;
             }
-            :-webkit-full-screen #canvas {
-                width: 100%;
-                height: 100%;
-            }
-            :-webkit-full-screen {
-                width: 100%;
-                height: 100%;
-            }
-            
-            /* Custom Runner Styles */
-            div.gm4html5_div_class {
-                margin: 0px;
-                padding: 0px;
-                border: 0px;
-            }
-            div.gm4html5_login {
-                padding: 20px;
-                position: absolute;
-                border: solid 2px #000000;
-                background-color: #404040;
-                color:#00ff00;
-                border-radius: 15px;
-                box-shadow: #101010 20px 20px 40px;
-            }
-            div.gm4html5_cancel_button {
-                float: right;
-            }
-            div.gm4html5_login_button {
-                float: left;
-            }
-            div.gm4html5_login_header {
-                text-align: center;
-            }
-            /* END - Custom Runner Styles */
-            
-        </style>
+        }
 
-        <!-- Custom PostStyle code is injected here -->
-        
+        div.gm4html5_login {
+            padding: 20px;
+            position: absolute;
+            border: solid 2px #000000;
+            background-color: #404040;
+            color: #00ff00;
+            border-radius: 15px;
+            box-shadow: #101010 20px 20px 40px;
+        }
 
-        <!-- Builtin injector for injecting flurry analytics code -->
-        
-    </head>
+        div.gm4html5_cancel_button {
+            float: right;
+        }
 
-    <!-- Custom PostHead code is injected here -->
-    
+        div.gm4html5_login_button {
+            float: left;
+        }
 
-    <!-- Custom PreBody code is injected here -->
-    
+        div.gm4html5_login_header {
+            text-align: center;
+        }
+    </style>
 
-    <body>
-        <!-- Custom BodyStart code is injected here -->
-        
+</head>
 
-        <div class="gm4html5_div_class" id="gm4html5_div_id">
-            
-            <!-- Builtin injector for splash screen -->
-            
+<body>
 
-            <!-- Custom PreCanvas code is injected here -->
-            
+    <div class="gm4html5_div_class" id="gm4html5_div_id">
 
-            <!-- Create the canvas element the game draws to -->
-            <canvas id="canvas" width="1366" height="768" style="position: absolute; top: 50%; left: 50%; bottom: -50%; right: -50%; transform: translate(-50%, -50%);">
-                
-                <p>Your browser doesn't support HTML5 canvas.</p>
-            </canvas>
-            
-            <!-- Custom PostCanvas code is injected here -->
-            
-        </div>
+        <canvas id="canvas" width="1366" height="768" style="position: relative;">
 
-        <!-- Run the game code -->
-        <script type="text/javascript" src="html5game/kichiloff.js?cachebust=1706408596"></script>
+            <p>Your browser doesn't support HTML5 canvas.</p>
 
-        <!-- Builtin injector for injecting runner path -->
-        
+        </canvas>
 
-        <script>window.onload = GameMaker_Init;</script>
+    </div>
 
-        <!-- Builtin injector for injecting google analytics code -->
-        
+    <!-- Cargar el juego -->
+    <script type="text/javascript" src="html5game/kichiloff.js?cachebust=2054550999"></script>
 
-        <!-- Custom BodyEnd code is injected here -->
-        
-    </body>
+    <!-- Ajuste especial para Safari en iPhone/iPad -->
+    <script>
+    (function () {
 
-    <!-- Custom PostBody code is injected here -->
-    
+        var esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        // Android y otros navegadores mantienen su ajuste CSS
+        if (!esIOS) return;
+
+        function actualizar_area_visible() {
+
+            var vv = window.visualViewport;
+
+            var ancho = vv ? vv.width : window.innerWidth;
+            var alto = vv ? vv.height : window.innerHeight;
+            var izquierda = vv ? vv.offsetLeft : 0;
+            var arriba = vv ? vv.offsetTop : 0;
+
+            var raiz = document.documentElement;
+
+            raiz.style.setProperty("--vv-width", ancho + "px");
+            raiz.style.setProperty("--vv-height", alto + "px");
+            raiz.style.setProperty("--vv-left", izquierda + "px");
+            raiz.style.setProperty("--vv-top", arriba + "px");
+        }
+
+        actualizar_area_visible();
+
+        window.addEventListener("resize", actualizar_area_visible);
+        window.addEventListener("orientationchange", actualizar_area_visible);
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", actualizar_area_visible);
+            window.visualViewport.addEventListener("scroll", actualizar_area_visible);
+        }
+
+    })();
+    </script>
+
+    <!-- Iniciar GameMaker -->
+    <script>
+        window.onload = GameMaker_Init;
+    </script>
+
+</body>
 </html>
