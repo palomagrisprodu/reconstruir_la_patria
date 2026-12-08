@@ -93,3 +93,8 @@ function fullscreen_soportado() {
     var _el = document.documentElement;
     return (_el.requestFullscreen || _el.webkitRequestFullscreen) ? 1 : 0;
 }
+
+function es_navegador_integrado() {
+    var _ua = navigator.userAgent || '';
+    return /Instagram|FBAN|FBAV|FB_IAB|TikTok|MicroMessenger/i.test(_ua) ? 1 : 0;
+}
