@@ -157,7 +157,18 @@
             margin-left: 4px;
             border: 1px solid black;
         }
-
+		
+		.boton-escuchar {
+			margin-top: 16px;
+			padding: 8px 24px;
+			background: white;
+			border: 3px solid black;
+			color: #08425A;
+			font-family: 'Jersey', sans-serif;
+			font-size: 26px;
+			cursor: pointer;
+			flex-shrink: 0;
+		}
 
         /* LICENCIA CREATIVE COMMONS */
 
@@ -311,7 +322,10 @@
                 <circle cx="24" cy="15" r="3.5" fill="#F6B40E"/>
             </svg>
         </a>
-
+		
+		<audio id="himno" src="himno.wav" preload="none"></audio>
+		<button type="button" class="boton-escuchar" id="escuchar">▶ ESCUCHAR</button>
+		
         <p class="licencia">
             <a href="https://creativecommons.org/licenses/by/4.0/deed.es"
                target="_blank"
@@ -470,7 +484,21 @@
         }
 
         requestAnimationFrame(moverNubes);
+		
+		
+		const himno = document.getElementById("himno");
+		const escuchar = document.getElementById("escuchar");
 
+		escuchar.addEventListener("click", function() {
+			if (himno.paused) {
+				himno.play();
+			} else {
+				himno.pause();
+			}
+		});
+
+		himno.addEventListener("play", () => escuchar.textContent = "❚❚ PAUSA");
+		himno.addEventListener("pause", () => escuchar.textContent = "▶ ESCUCHAR");
     </script>
 
 </body>
