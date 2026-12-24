@@ -139,36 +139,38 @@
         .leyenda {
             display: block;
             width: 100%;
-            padding: 10px 10px 20px;
+            padding: 10px;
             color: #08425A;
             font-family: 'Jersey', sans-serif;
             font-size: clamp(28px, 6vw, 42px);
             text-align: center;
             text-decoration: underline;
             line-height: 1.25;
+        }
+
+        .descarga {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 18px;
             border-bottom: 3px solid black;
         }
 
-
-        .bandera {
-            display: inline-block;
-            width: 1.2em;
-            height: 0.75em;
-            margin-left: 4px;
-            border: 1px solid black;
+        .boton-escuchar {
+            margin-top: 8px;
+            padding: 8px 24px;
+            background: white;
+            border: 3px solid black;
+            color: #08425A;
+            font-family: 'Jersey', sans-serif;
+            font-size: 26px;
+            cursor: pointer;
+            flex-shrink: 0;
         }
-		
-		.boton-escuchar {
-			margin-top: 16px;
-			padding: 8px 24px;
-			background: white;
-			border: 3px solid black;
-			color: #08425A;
-			font-family: 'Jersey', sans-serif;
-			font-size: 26px;
-			cursor: pointer;
-			flex-shrink: 0;
-		}
+
+
+
 
         /* LICENCIA CREATIVE COMMONS */
 
@@ -313,19 +315,18 @@
 
     <div class="contenedor">
 
-        <!-- Cambiar "himno.mp3" si el archivo tiene otro nombre -->
-        <a class="leyenda" href="himno.wav" download>
-            DESCARGAR EL HIMNO 
-            <svg class="bandera" viewBox="0 0 48 30" aria-hidden="true">
-                <rect width="48" height="30" fill="#74ACDF"/>
-                <rect y="10" width="48" height="10" fill="#fff"/>
-                <circle cx="24" cy="15" r="3.5" fill="#F6B40E"/>
-            </svg>
-        </a>
-		
-		<audio id="himno" src="himno.wav" preload="none"></audio>
-		<button type="button" class="boton-escuchar" id="escuchar">▶ ESCUCHAR</button>
-		
+        <div class="descarga">
+
+            <!-- El archivo himno.wav va en la misma carpeta que este index -->
+            <a class="leyenda" href="himno.wav" download>
+                DESCARGAR EL HIMNO
+            </a>
+
+            <audio id="himno" src="himno.wav" preload="metadata"></audio>
+            <button type="button" class="boton-escuchar" id="escuchar">▶ ESCUCHAR</button>
+
+        </div>
+
         <p class="licencia">
             <a href="https://creativecommons.org/licenses/by/4.0/deed.es"
                target="_blank"
@@ -484,21 +485,32 @@
         }
 
         requestAnimationFrame(moverNubes);
-		
-		
-		const himno = document.getElementById("himno");
-		const escuchar = document.getElementById("escuchar");
 
-		escuchar.addEventListener("click", function() {
-			if (himno.paused) {
-				himno.play();
-			} else {
-				himno.pause();
-			}
-		});
 
-		himno.addEventListener("play", () => escuchar.textContent = "❚❚ PAUSA");
-		himno.addEventListener("pause", () => escuchar.textContent = "▶ ESCUCHAR");
+        /* ESCUCHAR EL HIMNO */
+
+        const himno = document.getElementById("himno");
+        const escuchar = document.getElementById("escuchar");
+
+        function avisarError() {
+            escuchar.textContent = "NO SE PUDO REPRODUCIR";
+        }
+
+        escuchar.addEventListener("click", function() {
+            if (himno.paused) {
+                escuchar.textContent = "CARGANDO...";
+                himno.play().catch(function(error) {
+                    if (error.name !== "AbortError") avisarError();
+                });
+            } else {
+                himno.pause();
+            }
+        });
+
+        himno.addEventListener("playing", () => escuchar.textContent = "❚❚ PAUSA");
+        himno.addEventListener("pause", () => escuchar.textContent = "▶ ESCUCHAR");
+        himno.addEventListener("error", avisarError);
+
     </script>
 
 </body>
