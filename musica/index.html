@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <title>RECONSTRUIR LA PATRIA</title>
+
+    <style>
+
+        /* TIPOGRAFÍA */
+
+        @font-face {
+            font-family: 'Jersey';
+            src: url('jersey.ttf') format('truetype');
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* FONDO */
+
+        body {
+            flex-direction: column;
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+            background: black;
+            overscroll-behavior: none;
+            touch-action: none;
+        }
+
+        .fondo {
+            position: fixed;
+
+            top: -12%;
+            left: -10%;
+
+            width: 120%;
+            height: 124%;
+
+            /* Tres capas: primer plano, nubes y cielo */
+            background-image:
+                url('primer_plano.png'),
+                url('nubes.png'),
+                url('cielo.jpg');
+
+            background-size: cover, cover, cover;
+            background-position: center top, 0px top, center top;
+            background-repeat: no-repeat, repeat-x, no-repeat;
+
+            image-rendering: pixelated;
+
+            z-index: 0;
+            touch-action: none;
+            will-change: transform;
+            transition: none;
+        }
+
+        /* BORDES NEGROS LATERALES */
+
+        .borde-lateral {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+
+            width: 12vw;
+            max-width: 180px;
+
+            background: black;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .borde-izquierdo {
+            left: 0;
+        }
+
+        .borde-derecho {
+            right: 0;
+        }
+
+
+        /* RECUADRO CENTRAL */
+
+        .contenedor {
+            position: relative;
+            z-index: 2;
+
+            width: min(80vw, 440px);
+            aspect-ratio: 1 / 1;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background: rgba(255,255,255,0.75);
+            border: 4px solid black;
+            padding: 28px;
+        }
+
+        /* BOTÓN VOLVER AL JUEGO */
+
+        .boton-volver {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: min(80vw, 440px);
+            min-height: 65px;
+
+            margin-top: 18px;
+            margin-bottom: 18px;
+
+            background: rgba(255,255,255,0.75);
+            border: 4px solid black;
+            color: #08425A;
+            font-family: 'Jersey', sans-serif;
+            font-size: clamp(25px, 5vw, 34px);
+
+            text-decoration: underline;
+            text-align: center;
+        }
+
+        /* LINK DE DESCARGA */
+
+        .leyenda {
+            display: block;
+            width: 100%;
+            padding: 10px 10px 20px;
+            color: #08425A;
+            font-family: 'Jersey', sans-serif;
+            font-size: clamp(28px, 6vw, 42px);
+            text-align: center;
+            text-decoration: underline;
+            line-height: 1.25;
+            border-bottom: 3px solid black;
+        }
+
+
+        /* LICENCIA CREATIVE COMMONS */
+
+        .licencia {
+            width: 100%;
+            margin: 22px 0 0;
+            color: #08425A;
+            font-family: 'Jersey', sans-serif;
+            font-size: clamp(17px, 3vw, 21px);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .licencia a {
+            color: inherit;
+        }
+
+        .licencia img {
+            width: 88px;
+            height: 31px;
+            margin-bottom: 8px;
+        }
+
+
+        /* CELULARES PEQUEÑOS */
+
+        @media screen and (max-width: 480px) {
+
+            .contenedor {
+                width: 92%;
+                padding: 15px;
+            }
+        }
+
+
+        /* CELULAR VERTICAL */
+
+        @media screen and (max-width: 600px) and (orientation: portrait) {
+
+            body {
+                min-height: 100svh;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                padding: 15px 0;
+                overflow-y: auto;
+            }
+
+            .contenedor {
+                width: 80%;
+                max-width: 340px;
+
+                aspect-ratio: auto;
+                margin: auto;
+            }
+
+            .borde-lateral {
+                width: 5vw;
+                max-width: 38px;
+            }
+        }
+
+
+        /* CELULAR HORIZONTAL */
+
+        @media screen and (max-width: 900px) and (orientation: landscape) {
+
+            body {
+                min-height: 100svh;
+                height: auto;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+
+                padding: 8px 0;
+                overflow-x: hidden;
+                overflow-y: auto;
+
+                touch-action: pan-y;
+                overscroll-behavior-y: auto;
+            }
+
+            .contenedor {
+                width: 50vw;
+                max-width: 320px;
+
+                aspect-ratio: auto;
+                padding: 12px 18px;
+                margin: auto;
+                flex-shrink: 0;
+            }
+
+            .leyenda {
+                font-size: clamp(18px, 3.5vw, 28px);
+                padding: 8px;
+                line-height: 1.1;
+            }
+
+            .licencia {
+                margin-top: 12px;
+                font-size: 16px;
+            }
+
+            .borde-lateral {
+                width: 5vw;
+                max-width: 38px;
+            }
+
+            .boton-volver {
+                width: 50vw;
+                max-width: 320px;
+                min-height: 45px;
+                flex-shrink: 0;
+                margin-top: 12px;
+                margin-bottom: 18px;
+            }
+
+            .fondo {
+                touch-action: pan-y;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- FONDO -->
+
+    <div class="fondo" id="fondo"></div>
+
+    <div class="borde-lateral borde-izquierdo"></div>
+    <div class="borde-lateral borde-derecho"></div>
+
+
+    <!-- CONTENIDO CENTRAL -->
+
+    <div class="contenedor">
+
+        <!-- Cambiar "himno.mp3" si el archivo tiene otro nombre -->
+        <a class="leyenda" href="himno.mp3" download>
+            DESCARGAR EL HIMNO DESDE ACÁ
+        </a>
+
+        <p class="licencia">
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.es"
+               target="_blank"
+               rel="license noopener noreferrer">
+                <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by.png"
+                     alt="Creative Commons Atribución 4.0">
+            </a>
+            <br>
+            Podés hacer lo que quieras con este himno, siempre que cites la fuente: Paloma Gris.
+            <br>
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.es"
+               target="_blank"
+               rel="license noopener noreferrer">Licencia CC BY 4.0</a>
+        </p>
+
+    </div>
+
+    <a class="boton-volver"
+       href="https://palomagrisprodu.github.io/reconstruir_la_patria/">
+        VOLVER A JUGAR
+    </a>
+
+    <!-- MOVIMIENTO DEL FONDO Y LAS NUBES -->
+
+    <script>
+
+        const fondo = document.getElementById("fondo");
+
+        let desplazamientoX = 0;
+        let desplazamientoY = 0;
+
+        let inicioX = 0;
+        let inicioY = 0;
+
+        let inicioDesplazamientoX = 0;
+        let inicioDesplazamientoY = 0;
+
+
+        function limitar(valor, minimo, maximo) {
+            return Math.max(minimo, Math.min(valor, maximo));
+        }
+
+
+        function aplicarMovimiento() {
+
+            /* Límites del desplazamiento */
+
+            const maxX = window.innerWidth * 0.10;
+            const maxY = window.innerHeight * 0.14;
+
+            desplazamientoX = limitar(desplazamientoX, -maxX, maxX);
+            desplazamientoY = limitar(desplazamientoY, -maxY, maxY);
+
+            fondo.style.transform =
+                `translate3d(${desplazamientoX}px, ${desplazamientoY}px, 0)`;
+        }
+
+
+        /* MOVIMIENTO CON MOUSE */
+
+        document.addEventListener("mousemove", function(e) {
+
+            const maxX = window.innerWidth * 0.10;
+            const maxY = window.innerHeight * 0.14;
+
+            desplazamientoX =
+                -(e.clientX / window.innerWidth - 0.5) * 2 * maxX;
+
+            desplazamientoY =
+                -(e.clientY / window.innerHeight - 0.5) * 2 * maxY;
+
+            aplicarMovimiento();
+
+        });
+
+
+        /* AL APOYAR EL DEDO */
+
+        document.addEventListener("touchstart", function(e) {
+
+            if (e.touches.length > 0) {
+
+                inicioX = e.touches[0].clientX;
+                inicioY = e.touches[0].clientY;
+
+                inicioDesplazamientoX = desplazamientoX;
+                inicioDesplazamientoY = desplazamientoY;
+
+            }
+
+        }, { passive: true });
+
+
+        /* AL ARRASTRAR EL DEDO */
+
+        document.addEventListener("touchmove", function(e) {
+
+            if (e.touches.length > 0) {
+
+                const deltaX = e.touches[0].clientX - inicioX;
+                const deltaY = e.touches[0].clientY - inicioY;
+
+                if (window.matchMedia("(max-width: 900px) and (orientation: landscape)").matches) {
+                    desplazamientoX = inicioDesplazamientoX;
+                    desplazamientoY = inicioDesplazamientoY - deltaY*0.35;
+                } else {
+                    desplazamientoX = inicioDesplazamientoX - deltaX;
+                    desplazamientoY = inicioDesplazamientoY - deltaY;
+                }
+
+                aplicarMovimiento();
+            }
+
+        }, { passive: true });
+
+
+        /* NUBES QUE SE MUEVEN */
+
+        const VELOCIDAD_NUBES = 12;
+
+        const ANCHO_IMG = 1366;
+        const ALTO_IMG = 768;
+
+        let nubesX = 0;
+        let ultimoTiempo = null;
+
+
+        function moverNubes(t) {
+
+            if (ultimoTiempo !== null) {
+
+                const ancho = fondo.clientWidth;
+                const alto = fondo.clientHeight;
+
+                const escala = Math.max(
+                    ancho / ANCHO_IMG,
+                    alto / ALTO_IMG
+                );
+
+                const anchoTile = ANCHO_IMG * escala;
+
+                nubesX = (
+                    nubesX +
+                    VELOCIDAD_NUBES * (t - ultimoTiempo) / 1000
+                ) % anchoTile;
+
+                fondo.style.backgroundPosition =
+                    `center top, ${nubesX}px top, center top`;
+
+            }
+
+            ultimoTiempo = t;
+
+            requestAnimationFrame(moverNubes);
+
+        }
+
+        requestAnimationFrame(moverNubes);
+
+    </script>
+
+</body>
+
+</html>
