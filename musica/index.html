@@ -150,6 +150,15 @@
         }
 
 
+        .bandera {
+            display: inline-block;
+            width: 1.2em;
+            height: 0.75em;
+            margin-left: 4px;
+            border: 1px solid black;
+        }
+
+
         /* LICENCIA CREATIVE COMMONS */
 
         .licencia {
@@ -294,8 +303,13 @@
     <div class="contenedor">
 
         <!-- Cambiar "himno.mp3" si el archivo tiene otro nombre -->
-        <a class="leyenda" href="himno.mp3" download>
+        <a class="leyenda" href="himno.wav" download>
             DESCARGAR EL HIMNO DESDE ACÁ
+            <svg class="bandera" viewBox="0 0 48 30" aria-hidden="true">
+                <rect width="48" height="30" fill="#74ACDF"/>
+                <rect y="10" width="48" height="10" fill="#fff"/>
+                <circle cx="24" cy="15" r="3.5" fill="#F6B40E"/>
+            </svg>
         </a>
 
         <p class="licencia">
@@ -306,7 +320,7 @@
                      alt="Creative Commons Atribución 4.0">
             </a>
             <br>
-            Podés hacer lo que quieras con este himno, siempre que cites la fuente: Paloma Gris.
+            Podés hacer lo que quieras con este himno, siempre que cites la fuente: <br> Paloma Gris Producciones
             <br>
             <a href="https://creativecommons.org/licenses/by/4.0/deed.es"
                target="_blank"
